@@ -1,0 +1,19 @@
+services:
+  video-merger-bot:
+    build: .
+    container_name: video-merger-bot
+    environment:
+      - API_ID=${API_ID}
+      - API_HASH=${API_HASH}
+      - BOT_TOKEN=${BOT_TOKEN}
+    volumes:
+      - /usr/temp:/usr/temp  # Use /usr partition for temp files as requested
+      - /usr/sessions:/usr/sessions  # Use /usr partition for sessions as requested
+    restart: unless-stopped
+    command: >
+      bash -c "
+        # Clean up any old temporary files on startup
+        rm -rf /usr/temp/* /usr/sessions/* 2>/dev/null || true &&
+        # Run the bot
+        python video_merger_bot.py
+      "
