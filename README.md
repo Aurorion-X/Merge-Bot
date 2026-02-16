@@ -36,7 +36,7 @@ The easiest way to deploy the bot is using Docker:
 
 ```bash
 # Clone the repository
-git clone url mergebot
+git clone https://github.com/Aurorion-X/Merge-Bot mergebot
 cd mergebot
 
 # Edit a existing .env file with the required variables
